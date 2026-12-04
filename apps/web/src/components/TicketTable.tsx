@@ -41,7 +41,7 @@ export const TicketTable = ({ items }: { items: TicketListItem[] }) => (
           <td className="px-3 py-3 text-sm whitespace-nowrap text-ink-2">{ticket.code}</td>
           <td className="px-3 py-3 wrap-anywhere">
             <div className="font-medium">{ticket.title}</div>
-            <div className="text-sm text-ink-2">{ticket.customer.name}</div>
+            <span className="text-sm text-ink-2">{ticket.customer.name}</span>
           </td>
           <td className="px-3 py-3">
             <TierBadge tier={ticket.contract.tier} label={ticket.contract.tierLabel} />

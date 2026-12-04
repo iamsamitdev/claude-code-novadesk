@@ -79,7 +79,7 @@ export const TicketListPage = () => {
       <section className="grid gap-3 px-8 pt-6 pb-8">
         <header className="mb-1">
           <h1 className="text-xl font-semibold">คิวงาน</h1>
-          <p className="text-sm text-ink-2">
+          <p className="mt-0.5 text-sm text-ink-2">
             {state.kind === 'ready'
               ? `Ticket ที่ยังไม่ปิด ${items.length} รายการ จากลูกค้า ${contractCount} สัญญา เรียงตามเวลาที่เหลือของ SLA ขั้นถัดไป`
               : 'Ticket ที่ยังไม่ปิด'}
@@ -99,7 +99,7 @@ export const TicketListPage = () => {
 
         {state.kind === 'error' && (
           <p role="alert" className="rounded-md border border-line bg-surface px-4 py-3">
-            {state.message} ตรวจว่า API ทำงานอยู่ (npm run dev) แล้วโหลดหน้านี้อีกครั้ง
+            {state.message}
           </p>
         )}
 

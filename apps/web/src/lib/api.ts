@@ -39,16 +39,19 @@ export type TicketListItem = {
   sla: { state: SlaState; label: string; target: string; usedPercent: number }
 }
 
-type ApiError = { error: { code: string; message: string } }
+type ApiError = { error?: { code: string; message: string } }
+
+// ใช้เมื่อไม่ได้คำตอบรูปแบบ Error ของ API เช่น API ปิดอยู่ (Proxy ตอบ 500 โดยไม่มีเนื้อหา)
+const UNREACHABLE = 'ติดต่อ API ไม่สำเร็จ ตรวจว่า API ทำงานอยู่ (npm run dev) แล้วลองอีกครั้ง'
 
 const requestJson = async <T>(path: string, init: RequestInit): Promise<T> => {
   const res = await fetch(path, init).catch((error: unknown) => {
     if (init.signal?.aborted) throw error
-    throw new Error('ติดต่อ API ไม่สำเร็จ')
+    throw new Error(UNREACHABLE)
   })
   if (!res.ok) {
     const body = (await res.json().catch(() => null)) as ApiError | null
-    throw new Error(body?.error.message ?? `เรียก ${path} ไม่สำเร็จ (${res.status})`)
+    throw new Error(body?.error?.message ?? UNREACHABLE)
   }
   return (await res.json()) as T
 }

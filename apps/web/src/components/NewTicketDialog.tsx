@@ -26,11 +26,9 @@ const Field = ({ label, children }: { label: string; children: ReactNode }) => (
   </label>
 )
 
-// Error จาก API บอกวิธีแก้อยู่แล้ว กรณีติดต่อไม่ได้ต้องเติมสิ่งที่ต้องทำต่อ
-const errorMessage = (error: unknown) => {
-  const message = error instanceof Error ? error.message : 'บันทึกไม่ได้'
-  return message === 'ติดต่อ API ไม่สำเร็จ' ? `${message} ตรวจว่า API ทำงานอยู่ แล้วลองอีกครั้ง` : message
-}
+// ข้อความจาก requestJson บอกสิ่งที่เกิดและวิธีแก้อยู่แล้ว จึงแสดงตามนั้น
+const errorMessage = (error: unknown) =>
+  error instanceof Error ? error.message : 'บันทึกไม่ได้ ลองอีกครั้ง'
 
 export const NewTicketDialog = ({ customers, onClose, onCreated }: Props) => {
   const dialog = useRef<HTMLDialogElement>(null)
